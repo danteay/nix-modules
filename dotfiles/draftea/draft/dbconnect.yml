@@ -15,6 +15,7 @@ environments:
     clusters:
       rds:   cji4bqokzgjn.us-east-2.rds.amazonaws.com
       cache: 6erhpv.0001.use2.cache.amazonaws.com
+      cache_serverless: 6erhpv.serverless.use2.cache.amazonaws.com
       docdb: cji4bqokzgjn.us-east-2.docdb.amazonaws.com
 
   prod:
@@ -25,6 +26,7 @@ environments:
     clusters:
       rds:   cqllvkuevmlb.us-east-2.rds.amazonaws.com
       cache: kct7ey.0001.use2.cache.amazonaws.com
+      cache_serverless: kct7ey.serverless.use2.cache.amazonaws.com
       docdb: cqllvkuevmlb.us-east-2.docdb.amazonaws.com
 
 connections:
@@ -38,6 +40,14 @@ connections:
         local_ports:
           dev: 56001
           prod: 56012
+      - name: backstage
+        local_ports:
+          dev: 56026
+          prod: 56027
+      - name: catalog
+        local_ports:
+          dev: 56024
+          prod: 56025
       - name: coupons
         local_ports:
           dev: 56002
@@ -58,14 +68,18 @@ connections:
         local_ports:
           dev: 56006
           prod: 56017
+      - name: loyalty
+        local_ports:
+          dev: 56022
+          prod: 56023
+      - name: milestones
+        local_ports:
+          dev: 56028
+          prod: 56029
       - name: notification-engine
         local_ports:
           dev: 56007
           prod: 56018
-      - name: scores
-        local_ports:
-          dev: 56008
-          prod: 56019
       - name: stats
         local_ports:
           dev: 56009
@@ -74,6 +88,10 @@ connections:
         local_ports:
           dev: 56010
           prod: 56021
+      - name: users-br-migration
+        local_ports:
+          dev: 56030
+          prod: 56031
 
   redis:
     instances:
@@ -117,6 +135,25 @@ connections:
         local_ports:
           dev: 56109
           prod: 56119
+      - name: api-cache
+        serverless: true
+        local_ports:
+          dev: 56150
+          prod: 56151
+      - name: relay
+        serverless: true
+        local_ports:
+          dev: 56152
+          prod: 56153
+      - name: shared-state
+        serverless: true
+        local_ports:
+          dev: 56154
+          prod: 56155
+      - name: middleend
+        serverless: true
+        local_ports:
+          dev: 56156
 
   mongo:
     instances:
