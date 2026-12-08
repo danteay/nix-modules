@@ -7,7 +7,14 @@ import { configPath, resolveBaseline } from "../lib/config"
 import { defaultPinScope } from "../lib/control"
 import { describeProcessCheck, inspectProcesses } from "../lib/doctor"
 import { primaryAgents, roleCost, routeFor } from "../lib/lifecycle"
-import { agentRoles, isReasoningTier, modelForAgent, modelRole } from "../lib/routing"
+import {
+  agentRoles,
+  isReasoningTier,
+  modelForAgent,
+  modelRole,
+  models,
+  modelTrials,
+} from "../lib/routing"
 
 function tmp() {
   const dir = mkdtempSync(join(tmpdir(), "desvio-config-"))
@@ -149,6 +156,16 @@ test("process check parses macOS/Linux ps output and flags stale environments", 
   } finally {
     t.done()
   }
+})
+
+test("model trials swap only the model: the agent keeps its role and rank", () => {
+  expect(modelTrials["code-reviewer"]).toBe("vercel/amazon/ergo-1.0")
+  expect(modelForAgent("code-reviewer")).toBe("vercel/amazon/ergo-1.0")
+  expect(agentRoles["code-reviewer"]).toBe("execution")
+  expect(modelRole("vercel/amazon/ergo-1.0")).toBe("execution")
+  expect(roleCost("code-reviewer")).toBe(roleCost("build"))
+  expect(modelForAgent("build")).toBe(models.execution)
+  expect(modelForAgent("toString")).toBeUndefined()
 })
 
 test("deep-architect is reasoning-tier: Fable role, rejected baseline, one-run pin", () => {

@@ -61,7 +61,7 @@ approves the current plan. An earlier approval of an older plan is not approval 
 
 ## 2. Problem analysis
 
-- The coordinator and `code-reviewer` use V4 Pro, the other specialists DeepSeek V4 Flash; their evidence is the Haiku packs from
+- The coordinator uses V4 Pro, `code-reviewer` Amazon Ergo (trial), the other specialists DeepSeek V4 Flash; their evidence is the Haiku packs from
   phase 1. Specialist analyses are prospective inputs to the design, not the design: the design
   itself is made by `designer` (Opus) in phase 3. Do not dispatch `architect` here; it reviews
   diffs. A hard correctness/security/debugging question that blocks the analysis goes to

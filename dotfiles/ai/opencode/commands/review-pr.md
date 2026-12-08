@@ -182,7 +182,7 @@ review wastes money and produces noise findings.
 Record which agents were selected and why (one line each). Report the skipped agents and the reason
 in the final output so the gating is transparent — never silently drop an agent.
 
-The coordinator and `code-reviewer` use V4 Pro; `tester`, `refactorer`, `devops` and `documentor` run on DeepSeek V4 Flash; `architect` reviews on Opus. Reviewers never
+The coordinator uses V4 Pro and `code-reviewer` Amazon Ergo (trial); `tester`, `refactorer`, `devops` and `documentor` run on DeepSeek V4 Flash; `architect` reviews on Opus. Reviewers never
 settle an open design, contract, correctness or tradeoff question; they return it in `notes` as
 `DECISION_NEEDED`. Collect those in Step 6 and send each distinct one to `designer` as a
 `DECISION REQUEST` with the evidence; do not restart every reviewer on Opus. User corrections to

@@ -42,7 +42,18 @@ export const agentRoles: Record<string, ModelRole> = {
 export const isReasoningTier = (role: ModelRole | string | undefined): boolean =>
   role === "reasoning" || role === "deep"
 
+/**
+ * Per-agent model trials. The agent keeps its role (cost rank, reasoning-tier checks, report
+ * bucket); only the routed model changes. Delete the entry to end a trial.
+ * Ergo trial, 2026-12-08 to 2026-12-15: code-reviewer on Amazon Ergo instead of V4 Pro.
+ * Baseline and go/no-go checks: reports/ergo-trial-baseline-2026-12-08.md.
+ */
+export const modelTrials: Readonly<Record<string, string>> = {
+  "code-reviewer": "vercel/amazon/ergo-1.0",
+}
+
 export function modelForAgent(agent: string | null | undefined): string | undefined {
+  if (agent && Object.hasOwn(modelTrials, agent)) return modelTrials[agent]
   const role = agent ? agentRoles[agent] : undefined
   return role ? models[role] : undefined
 }
@@ -52,7 +63,7 @@ export function modelRole(model: string): ModelRole | "decision" | "other" {
   if (/\/typesafe-ai\/jev/.test(model)) return "decision"
   if (/\/claude-fable-|\/claude-mythos-/.test(model)) return "deep"
   if (/\/claude-opus-/.test(model)) return "reasoning"
-  if (/\/claude-sonnet-|\/deepseek-v4-pro/.test(model)) return "execution"
+  if (/\/claude-sonnet-|\/deepseek-v4-pro|\/ergo-/.test(model)) return "execution"
   if (/\/deepseek-/.test(model)) return "light"
   if (/\/glm-|\/claude-haiku-/.test(model)) return "bulk"
   return "other"
@@ -62,7 +73,8 @@ export const routingInstructions =
   "desvio model roles: V4 Pro build is the ordinary baseline and executes defined work. DeepSeek " +
   "V4 Flash (light role) runs feature-builder, the routine reviewers tester, refactorer, devops " +
   "and documentor, and the mechanic primary behind /fix-pr-comments, /rebase, /check, " +
-  "/investigate, /fix-gha and /next-linear-task; code-reviewer runs on V4 Pro at high effort. " +
+  "/investigate, /fix-gha and /next-linear-task; code-reviewer runs on Amazon Ergo at high " +
+  "effort (execution-role trial against V4 Pro). " +
   "All thinking work goes to Opus designer in one of three shapes: DESIGN REQUEST, DESIGN " +
   "DELTA, DECISION REQUEST (one bounded correctness, security, debugging, contract or tradeoff " +
   "question with evidence). coordinator is the pinned interactive form of the same role " +

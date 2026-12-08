@@ -6,7 +6,7 @@ import type { LogRecord } from "../lib/log-types"
 import type { SessionInfoLike } from "../lib/opencode-types"
 import { goOutline } from "../lib/outline"
 import { summarize } from "../lib/report"
-import { modelForAgent, models } from "../lib/routing"
+import { modelForAgent, models, modelTrials } from "../lib/routing"
 import { repoSearch } from "../lib/search"
 
 const dir = await realpath(await mkdtemp(join(tmpdir(), "desvio-test-")))
@@ -92,7 +92,7 @@ test("resumed build turns use V4 Pro, light agents use DeepSeek V4 Flash, bulk u
   const h = await plugin()
   for (const [agent, selected] of Object.entries({
     build: models.execution,
-    "code-reviewer": models.execution,
+    "code-reviewer": modelTrials["code-reviewer"],
     mechanic: models.light,
     "feature-builder": models.light,
     tester: models.light,

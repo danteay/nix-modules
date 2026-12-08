@@ -693,7 +693,7 @@ test("the light-role mechanic primary routes to DeepSeek V4 Flash and is honored
   })
   for (const agent of ["feature-builder", "tester", "refactorer", "devops", "documentor"])
     expect(routeFor(agent).modelID).toBe("deepseek/deepseek-v4-flash-0731")
-  expect(routeFor("code-reviewer").modelID).toBe("deepseek/deepseek-v4-pro-0813")
+  expect(routeFor("code-reviewer").modelID).toBe("amazon/ergo-1.0")
   const f = fixture()
   // A deliberate switch from the V4 Pro baseline to mechanic is a downgrade: honored, sticky.
   expect(await f.manager.incoming("root", "a", routeFor("mechanic"))).toEqual(routeFor("mechanic"))

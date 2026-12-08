@@ -121,7 +121,8 @@ Claude agents use Anthropic directly. The configured routes are:
 | Explicit bounded reasoning | `coordinator` | `vercel/anthropic/claude-opus-5.5` |
 | Design of a feature or architecture task (`/new-feat`, `/new-arch-task`) | `designer` | `vercel/anthropic/claude-opus-5.5` |
 | Grouping pending work into Linear projects, milestones and issues (`/plan-linear-work`) | `work-modeler` | `vercel/anthropic/claude-opus-5.5` |
-| Defined execution, integration, bug/race/security review | `build`, `edit`, `general`, `code-reviewer` | `vercel/deepseek/deepseek-v4-pro-0813` |
+| Defined execution and integration | `build`, `edit`, `general` | `vercel/deepseek/deepseek-v4-pro-0813` |
+| Bug/race/security review (execution role; Ergo trial until 2026-12-15, see `modelTrials` in `lib/routing.ts`) | `code-reviewer` | `vercel/amazon/ergo-1.0` |
 | Bounded execution and mechanics: slice implementation, routine reviews, mechanics commands (`/fix-pr-comments`, `/rebase`, `/check`, `/investigate`, `/fix-gha`, `/next-linear-task`) | `mechanic`, `feature-builder`, `tester`, `refactorer`, `devops`, `documentor` | `vercel/deepseek/deepseek-v4-flash-0731` |
 | Linear work planning: team resolution, context gathering, draft, publication (`/plan-linear-work`) | `linear-planner` | `vercel/deepseek/deepseek-v4-pro-0813` |
 | Hard decisions (`DECISION REQUEST`) and diff review | `designer`, `plan`, `architect` | `vercel/anthropic/claude-opus-5.5` |
