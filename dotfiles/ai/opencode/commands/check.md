@@ -1,7 +1,7 @@
 ---
 description: Run the project's build, lint and test checks with real exit codes, fix what the current change broke, and report
 agent: mechanic
-model: vercel/deepseek/deepseek-v4-flash-0731
+model: vercel/deepseek/deepseek-v4-flash
 ---
 
 Run checks and fix failures on DeepSeek V4 Flash `mechanic`. Do not commit; do not change test expectations to

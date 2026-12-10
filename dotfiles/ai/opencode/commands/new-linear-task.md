@@ -12,7 +12,7 @@ Usage: `/new-linear-task <description> [team <name|key>]` — e.g.
 This is Linear bookkeeping on Haiku `bulk`: it creates a task, it never designs the work (use
 `/new-arch-task` for that) and never implements anything. All judgment — which project, milestone,
 theme and DORA metric fit the task — goes to the `decide` tool (Jev), not prose reasoning. If a
-design or correctness decision is needed, stop and tell the user which V4 Pro command sends it to
+design or correctness decision is needed, stop and tell the user which Ergo command sends it to
 `designer` (`/new-feat`, `/new-arch-task`). This command does not edit existing issues
 (`/linear-task`) or plan a whole area (`/plan-linear-work`).
 

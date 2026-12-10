@@ -3,10 +3,10 @@ export const models = {
   reasoning: "vercel/anthropic/claude-opus-5.5",
   /** Deep architecture comparison (`/arch-compare`): Fable 5.2 through the gateway, $8/$40 per MTok. */
   deep: "vercel/anthropic/claude-fable-5.2",
-  /** Ordinary execution and orchestration: DeepSeek V4 Pro (dated weights) through the gateway. */
-  execution: "vercel/deepseek/deepseek-v4-pro-0813",
-  /** Bounded execution and mechanics: DeepSeek V4 Flash (dated weights) through the gateway. */
-  light: "vercel/deepseek/deepseek-v4-flash-0731",
+  /** Ordinary execution and orchestration: Amazon Ergo through the gateway. */
+  execution: "vercel/amazon/ergo-1.0",
+  /** Bounded execution and mechanics: DeepSeek V4 Flash (floating) through the gateway. */
+  light: "vercel/deepseek/deepseek-v4-flash",
   bulk: "vercel/anthropic/claude-haiku-5.5",
 } as const
 
@@ -45,12 +45,10 @@ export const isReasoningTier = (role: ModelRole | string | undefined): boolean =
 /**
  * Per-agent model trials. The agent keeps its role (cost rank, reasoning-tier checks, report
  * bucket); only the routed model changes. Delete the entry to end a trial.
- * Ergo trial, 2026-12-08 to 2026-12-15: code-reviewer on Amazon Ergo instead of V4 Pro.
- * Baseline and go/no-go checks: reports/ergo-trial-baseline-2026-12-08.md.
+ * The Ergo code-reviewer trial (2026-12-08 → 2026-12-10) is over: Ergo became the
+ * `execution` default, so code-reviewer follows its role like build and edit.
  */
-export const modelTrials: Readonly<Record<string, string>> = {
-  "code-reviewer": "vercel/amazon/ergo-1.0",
-}
+export const modelTrials: Readonly<Record<string, string>> = {}
 
 export function modelForAgent(agent: string | null | undefined): string | undefined {
   if (agent && Object.hasOwn(modelTrials, agent)) return modelTrials[agent]
@@ -70,11 +68,11 @@ export function modelRole(model: string): ModelRole | "decision" | "other" {
 }
 
 export const routingInstructions =
-  "desvio model roles: V4 Pro build is the ordinary baseline and executes defined work. DeepSeek " +
+  "desvio model roles: Ergo build is the ordinary baseline and executes defined work. DeepSeek " +
   "V4 Flash (light role) runs feature-builder, the routine reviewers tester, refactorer, devops " +
   "and documentor, and the mechanic primary behind /fix-pr-comments, /rebase, /check, " +
   "/investigate, /fix-gha and /next-linear-task; code-reviewer runs on Amazon Ergo at high " +
-  "effort (execution-role trial against V4 Pro). " +
+  "effort. " +
   "All thinking work goes to Opus designer in one of three shapes: DESIGN REQUEST, DESIGN " +
   "DELTA, DECISION REQUEST (one bounded correctness, security, debugging, contract or tradeoff " +
   "question with evidence). coordinator is the pinned interactive form of the same role " +
@@ -87,7 +85,7 @@ export const routingInstructions =
   "pending work into Linear projects, milestones and issues: linear_backlog reads compact " +
   "digests instead of MCP lists, work_triage labels items on Jev, work-modeler (Opus) decides " +
   "the grouping once, and work_plan_check validates the plan before publication. " +
-  "V4 Pro build/edit executes defined work, integrates changes, runs checks " +
+  "Ergo build/edit executes defined work, integrates changes, runs checks " +
   "and handles user feedback. Haiku explorer locates files; bulk-reader gathers broad context. " +
   "Workers are agents, not tools: reach them only through the subagent tool with agent set to " +
   "explorer, bulk-reader, code-writer, doc-writer or inventory-reader (ledger rows from " +
@@ -101,7 +99,7 @@ export const routingInstructions =
   "code-writer copies explicit reference patterns; doc-writer drafts prose. " +
   "designer (Opus) owns the design step of /new-feat and /new-arch-task: always dispatch it " +
   "once with the ledger, Haiku evidence packs and constraints before writing a plan, and again " +
-  "with a DESIGN DELTA when feedback changes the design; wording-only feedback stays on V4 Pro. " +
+  "with a DESIGN DELTA when feedback changes the design; wording-only feedback stays on Ergo. " +
   "/arch-compare (deep-architect, Fable 5.2) is the only route to the deep role: it compares " +
   "architecture options against code state, team knowledge, maintenance and infrastructure " +
   "implications, asks the user for missing constraints, and writes a local " +
@@ -112,8 +110,8 @@ export const routingInstructions =
   "Use architect (Opus) to review a diff for architectural fit; send a hard correctness, " +
   "security or debugging question that remains unresolved after gathering evidence to designer " +
   "as a DECISION REQUEST. Give Opus bounded input: the question, constraints, evidence and " +
-  "failed attempts, then execute its returned checklist with V4 Pro. Never decide a design, " +
-  "contract or root cause on V4 Pro when evidence leaves it open. Do not send routine " +
+  "failed attempts, then execute its returned checklist with Ergo. Never decide a design, " +
+  "contract or root cause on Ergo when evidence leaves it open. Do not send routine " +
   "implementation, approvals, " +
   "formatting, test runs, PR mechanics or context collection to Opus. " +
   "The decide tool (Jev, about $0.04 per million input tokens, no output cost) answers typed " +

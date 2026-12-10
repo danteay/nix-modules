@@ -118,7 +118,7 @@ function host(sessions: Record<string, V2Session>) {
   }
   return { api, call, emit, tools, commands, asserts, selections }
 }
-const execution = { providerID: "vercel", id: "deepseek/deepseek-v4-pro-0813", variant: "default" }
+const execution = { providerID: "vercel", id: "amazon/ergo-1.0", variant: "default" }
 const opus = { providerID: "vercel", id: "anthropic/claude-opus-5.5", variant: "default" }
 
 test("events rebuild the history the lifecycle manager settles a run from", () => {
@@ -151,7 +151,7 @@ test("events rebuild the history the lifecycle manager settles a run from", () =
     role: "assistant",
     parentID: "msg_u1",
     providerID: "vercel",
-    modelID: "deepseek/deepseek-v4-pro-0813",
+    modelID: "amazon/ergo-1.0",
     cost: 0.01,
   })
   expect(out.at(-1)).toEqual({ type: "session.idle", properties: { sessionID: s } })

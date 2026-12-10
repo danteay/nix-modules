@@ -1,7 +1,7 @@
 ---
 description: Evidence-first production investigation with Datadog and git history; sends the root-cause decision to designer as a bounded DECISION REQUEST
 agent: mechanic
-model: vercel/deepseek/deepseek-v4-flash-0731
+model: vercel/deepseek/deepseek-v4-flash
 ---
 
 Investigate a symptom with evidence before hypotheses. This runs on DeepSeek V4 Flash `mechanic`: the

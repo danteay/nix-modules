@@ -13,7 +13,6 @@ import {
   modelForAgent,
   modelRole,
   models,
-  modelTrials,
 } from "../lib/routing"
 
 function tmp() {
@@ -158,8 +157,7 @@ test("process check parses macOS/Linux ps output and flags stale environments", 
   }
 })
 
-test("model trials swap only the model: the agent keeps its role and rank", () => {
-  expect(modelTrials["code-reviewer"]).toBe("vercel/amazon/ergo-1.0")
+test("execution role is Ergo: code-reviewer, build and edit all route to it", () => {
   expect(modelForAgent("code-reviewer")).toBe("vercel/amazon/ergo-1.0")
   expect(agentRoles["code-reviewer"]).toBe("execution")
   expect(modelRole("vercel/amazon/ergo-1.0")).toBe("execution")

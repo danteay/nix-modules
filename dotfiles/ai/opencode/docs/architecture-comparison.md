@@ -94,7 +94,7 @@ Fable 5.2 was chosen over Fable 5.1 because the Vercel gateway exposes both
 (`vercel/anthropic/claude-fable-5.1`, `vercel/anthropic/claude-fable-5.2`,
 `vercel/anthropic/claude-fable-5.2-fast`) and a one-word probe through `opencode run` with
 `DESVIO_MODEL_ROUTING=0 --standalone` answered on `anthropic/claude-fable-5.2` on November 17,
-2026. The same probe without the flag was rewritten to V4 Pro by desvio, which is the expected
+2026. The same probe without the flag was rewritten to Ergo by desvio, which is the expected
 behavior and the reason the role is reached through the command rather than a manual model
 pick. Fable 5.2 is cheaper than 5.1 ($8/$40 versus $10/$50 list). The `-fast` variant was not
 chosen: a comparison is latency-tolerant and fast mode doubles the price.

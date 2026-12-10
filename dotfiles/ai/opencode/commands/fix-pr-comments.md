@@ -1,7 +1,7 @@
 ---
 description: Triage unresolved PR review comments, verify claimed errors, fix what is valid, push, and reply on each thread
 agent: mechanic
-model: vercel/deepseek/deepseek-v4-flash-0731
+model: vercel/deepseek/deepseek-v4-flash
 ---
 
 Work through the unresolved review threads of a pull request. This runs on DeepSeek V4 Flash `mechanic`;

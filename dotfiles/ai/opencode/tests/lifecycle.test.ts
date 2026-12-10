@@ -104,7 +104,7 @@ function fixture(mode: "observe" | "enforce" | "off" = "enforce") {
   }
 }
 
-test("PR completes on GLM then restores V4 Pro for the next ordinary design question", async () => {
+test("PR completes on GLM then restores Ergo for the next ordinary design question", async () => {
   const f = fixture()
   await f.manager.command("root", "new-pr")
   expect(await f.manager.incoming("root", "pr", routeFor("bulk"))).toEqual(routeFor("bulk"))
@@ -152,7 +152,7 @@ test("all commands, including slash skills and custom agents, return to build", 
     f.complete("request")
     await f.idle()
     expect(f.selection.agent).toBe("build")
-    expect(f.selection.model.id).toBe("deepseek/deepseek-v4-pro-0813")
+    expect(f.selection.model.id).toBe("amazon/ergo-1.0")
   }
 })
 
@@ -331,7 +331,7 @@ test("enforcement recovers stale bulk after an observed command, even without an
     )
     expect(await enforced.incoming("root", "design", routeFor("bulk"))).toEqual(routeFor("build"))
     expect(f.selection.agent).toBe("build")
-    expect(f.selection.model.id).toBe("deepseek/deepseek-v4-pro-0813")
+    expect(f.selection.model.id).toBe("amazon/ergo-1.0")
   }
 })
 test("unmanaged routes are preserved; child input is not rerouted", async () => {
@@ -689,13 +689,13 @@ test("the light-role mechanic primary routes to DeepSeek V4 Flash and is honored
   expect(routeFor("mechanic")).toEqual({
     agent: "mechanic",
     providerID: "vercel",
-    modelID: "deepseek/deepseek-v4-flash-0731",
+    modelID: "deepseek/deepseek-v4-flash",
   })
   for (const agent of ["feature-builder", "tester", "refactorer", "devops", "documentor"])
-    expect(routeFor(agent).modelID).toBe("deepseek/deepseek-v4-flash-0731")
+    expect(routeFor(agent).modelID).toBe("deepseek/deepseek-v4-flash")
   expect(routeFor("code-reviewer").modelID).toBe("amazon/ergo-1.0")
   const f = fixture()
-  // A deliberate switch from the V4 Pro baseline to mechanic is a downgrade: honored, sticky.
+  // A deliberate switch from the Ergo baseline to mechanic is a downgrade: honored, sticky.
   expect(await f.manager.incoming("root", "a", routeFor("mechanic"))).toEqual(routeFor("mechanic"))
   expect(f.store.get("root")?.run?.source).toBe("manual-selection")
   expect(f.log.at(-1)).toMatchObject({

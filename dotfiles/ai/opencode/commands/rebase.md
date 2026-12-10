@@ -1,7 +1,7 @@
 ---
 description: Fetch a base branch, rebase the current branch onto it, resolve conflicts with evidence, and rerun checks
 agent: mechanic
-model: vercel/deepseek/deepseek-v4-flash-0731
+model: vercel/deepseek/deepseek-v4-flash
 ---
 
 Rebase the current branch onto an updated base. Conflict resolution needs code understanding,

@@ -1,7 +1,7 @@
 ---
 description: Reviews a supplied diff for duplication, complexity, rigidity and poor naming, and proposes concrete refactors. Review-only — never edits.
 mode: subagent
-model: vercel/deepseek/deepseek-v4-flash-0731
+model: vercel/deepseek/deepseek-v4-flash
 variant: medium
 temperature: 0.1
 tools:
