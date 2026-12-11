@@ -23,12 +23,12 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796497007,
-        "narHash": "sha256-OLXAYm7X3o5DT6GcQrD/RzZ5EzR1gPrAja/KVTvVoYI=",
-        "rev": "3c1b4aef12b6d7161428c0a4caf721a9ebc69277",
-        "revCount": 1019966,
+        "lastModified": 1796799557,
+        "narHash": "sha256-rrW2cA6jM5VYd2NOOsqf+MhcY+SbEPWKqzGN5HQ7pIY=",
+        "rev": "1a679097240bd2402722c2ee3340320ee9b770c5",
+        "revCount": 1020098,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.2605.1019966%2Brev-3c1b4aef12b6d7161428c0a4caf721a9ebc69277/01a24f02-b33a-7943-9937-c770f52966b3/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.2605.1020098%2Brev-1a679097240bd2402722c2ee3340320ee9b770c5/01a25e78-2bfe-79e1-a73c-cd9ee5f79345/source.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -44,12 +44,12 @@
     },
     "unstable-pkgs": {
       "locked": {
-        "lastModified": 1796497007,
-        "narHash": "sha256-OLXAYm7X3o5DT6GcQrD/RzZ5EzR1gPrAja/KVTvVoYI=",
-        "rev": "3c1b4aef12b6d7161428c0a4caf721a9ebc69277",
-        "revCount": 1019966,
+        "lastModified": 1796799557,
+        "narHash": "sha256-rrW2cA6jM5VYd2NOOsqf+MhcY+SbEPWKqzGN5HQ7pIY=",
+        "rev": "1a679097240bd2402722c2ee3340320ee9b770c5",
+        "revCount": 1020098,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.2605.1019966%2Brev-3c1b4aef12b6d7161428c0a4caf721a9ebc69277/01a24f02-b33a-7943-9937-c770f52966b3/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.2605.1020098%2Brev-1a679097240bd2402722c2ee3340320ee9b770c5/01a25e78-2bfe-79e1-a73c-cd9ee5f79345/source.tar.gz"
       },
       "original": {
         "type": "tarball",
