@@ -77,12 +77,14 @@ in
   #                    result to that profile's module list. Adding a new
   #                    custom module = append one loader here; no changes to
   #                    `buildConfigurations` internals.
-  buildConfigurations = { profiles, commonModules, profileGlobals, moduleSources }:
+  #   extraSpecialArgs - attrset of extra arguments (e.g. flake inputs)
+  #                      forwarded to every module via home-manager.
+  buildConfigurations = { profiles, commonModules, profileGlobals, moduleSources, extraSpecialArgs ? {} }:
     builtins.listToAttrs (builtins.map (profile: {
       name = builtins.baseNameOf profile;
 
       value = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
+        inherit pkgs extraSpecialArgs;
 
         modules = commonModules ++ profileGlobals ++ builtins.concatMap (source:
           let result = source profile; in

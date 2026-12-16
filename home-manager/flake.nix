@@ -10,6 +10,10 @@
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
+    # Custom Drafteame derivations (node, pnpm, go, python, ...).
+    draftea-nixpkgs.url = "github:Drafteame/nixpkgs";
+    draftea-nixpkgs.inputs.nixpkgs.follows = "nixpkgs";
+
     # # extra flakes
     # draft.url = "github:Drafteame/draft";
     # draft.inputs.nixpkgs.follows = "nixpkgs";
@@ -25,6 +29,7 @@
     nixpkgs
     , unstable-pkgs
     , home-manager
+    , draftea-nixpkgs
 
     # extra flakes
     # , draft
@@ -72,6 +77,11 @@
           (loadCustomTemplate { template = ./modules/custom/zsh.nix; name = "zsh"; importArgs = { inherit pkgs; }; })
           (loadProfileModule { name = "import-flakes"; importArgs = { inherit system; }; })
         ];
+
+        # Flake inputs made available to every module via extraSpecialArgs.
+        extraSpecialArgs = {
+          inherit draftea-nixpkgs;
+        };
       };
     };
 }
