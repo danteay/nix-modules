@@ -7,13 +7,7 @@ import { configPath, resolveBaseline } from "../lib/config"
 import { defaultPinScope } from "../lib/control"
 import { describeProcessCheck, inspectProcesses } from "../lib/doctor"
 import { primaryAgents, roleCost, routeFor } from "../lib/lifecycle"
-import {
-  agentRoles,
-  isReasoningTier,
-  modelForAgent,
-  modelRole,
-  models,
-} from "../lib/routing"
+import { agentRoles, isReasoningTier, modelForAgent, modelRole, models } from "../lib/routing"
 
 function tmp() {
   const dir = mkdtempSync(join(tmpdir(), "desvio-config-"))
@@ -157,10 +151,10 @@ test("process check parses macOS/Linux ps output and flags stale environments", 
   }
 })
 
-test("execution role is Ergo: code-reviewer, build and edit all route to it", () => {
-  expect(modelForAgent("code-reviewer")).toBe("vercel/amazon/ergo-1.0")
+test("execution role is V4 Pro: code-reviewer, build and edit all route to it", () => {
+  expect(modelForAgent("code-reviewer")).toBe("vercel/deepseek/deepseek-v4-pro-0813")
   expect(agentRoles["code-reviewer"]).toBe("execution")
-  expect(modelRole("vercel/amazon/ergo-1.0")).toBe("execution")
+  expect(modelRole("vercel/deepseek/deepseek-v4-pro-0813")).toBe("execution")
   expect(roleCost("code-reviewer")).toBe(roleCost("build"))
   expect(modelForAgent("build")).toBe(models.execution)
   expect(modelForAgent("toString")).toBeUndefined()
