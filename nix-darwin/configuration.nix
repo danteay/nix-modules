@@ -65,8 +65,8 @@
       "zed"
       # "goland"
       "jetbrains-toolbox"
-      # "orbstack"
-      "libracoder/kiri/kiri"
+      "orbstack"
+      # "libracoder/kiri/kiri"
       "postman"
 
       "zoom"
