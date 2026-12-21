@@ -21,6 +21,7 @@ export const reviewAgents = new Set([
   "designer",
   "work-modeler",
   "code-reviewer",
+  "challenge-evaluator",
   "devops",
   "documentor",
   "tester",
