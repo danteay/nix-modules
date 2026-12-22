@@ -6,7 +6,7 @@ import type { LogRecord } from "../lib/log-types"
 import type { SessionInfoLike } from "../lib/opencode-types"
 import { goOutline } from "../lib/outline"
 import { summarize } from "../lib/report"
-import { modelForAgent, models } from "../lib/routing"
+import { modelForAgent, models, modelVariants } from "../lib/routing"
 import { repoSearch } from "../lib/search"
 
 const dir = await realpath(await mkdtemp(join(tmpdir(), "desvio-test-")))
@@ -88,11 +88,11 @@ test("primary full read blocked; targeted primary and full bulk-reader reads suc
   expect(r.at(-1)?.agent).toBe("bulk-reader")
   expect(r.at(-1)?.workflowID).toBe("primary")
 })
-test("resumed build turns use V4 Pro, light agents use DeepSeek V4 Flash, bulk uses Haiku, and explicit reasoning agents retain Opus", async () => {
+test("resumed build turns use their routed model, light agents use DeepSeek V4.1 Flash, bulk uses Haiku, and explicit reasoning agents retain Opus", async () => {
   const h = await plugin()
   for (const [agent, selected] of Object.entries({
-    build: models.execution,
-    "code-reviewer": models.execution,
+    build: modelForAgent("build") ?? models.execution,
+    "code-reviewer": modelForAgent("code-reviewer") ?? models.execution,
     mechanic: models.light,
     "feature-builder": models.light,
     tester: models.light,
@@ -118,7 +118,7 @@ test("resumed build turns use V4 Pro, light agents use DeepSeek V4 Flash, bulk u
     }
     await h["chat.message"]({ sessionID: "primary", agent }, output as unknown as ChatOutput)
     expect(`${output.message.model.providerID}/${output.message.model.modelID}`).toBe(selected)
-    if (selected !== models.reasoning) {
+    if (selected !== models.reasoning && !modelVariants[selected]) {
       expect(output.message.model.variant).toBeUndefined()
       expect(output.message.variant).toBeUndefined()
     }

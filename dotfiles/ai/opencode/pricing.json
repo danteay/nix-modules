@@ -205,6 +205,39 @@
       "usage_normalization": "Gateway reports reasoning folded into output; no separate cache-write charge (implicit prefix caching).",
       "assumptions": "Live gateway list price on 2026-12-08 (was 0.66/1.98 from the models.dev catalog on 2026-11-04). Logged cost Nov 5-Dec 8 ($46.61) sits between the two price sets, so reported cost stays authoritative."
     },
+    "vercel/deepseek/deepseek-v4-pro": {
+      "input": 1.32,
+      "output": 3.96,
+      "cache_read": 0.132,
+      "cache_write": 0,
+      "reasoning_billing": "included",
+      "verified": "2026-12-22",
+      "source": "https://ai-gateway.vercel.sh/v1/models",
+      "usage_normalization": "Gateway reports reasoning folded into output; no separate cache-write charge (implicit prefix caching).",
+      "assumptions": "Undated ID: tracks the latest V4 Pro weights (0813 on 2026-12-22, same price). A weight swap keeps this ID, so note the date in reports/ when Vercel's changelog announces one. Reported cost stays authoritative."
+    },
+    "vercel/deepseek/deepseek-v4.1-flash-1214": {
+      "input": 0.25,
+      "output": 1.0,
+      "cache_read": 0.005,
+      "cache_write": 0,
+      "reasoning_billing": "included",
+      "verified": "2026-12-22",
+      "source": "https://ai-gateway.vercel.sh/v1/models",
+      "usage_normalization": "Assumes the gateway folds reasoning into output like the other DeepSeek models; no separate cache-write charge (implicit prefix caching).",
+      "assumptions": "Gateway list price for the December 14 checkpoint. Effort names are none/low/high/max. Reported cost stays authoritative."
+    },
+    "vercel/zai/glm-5.4": {
+      "input": 1.4,
+      "output": 4.4,
+      "cache_read": 0.18,
+      "cache_write": 0,
+      "reasoning_billing": "included",
+      "verified": "2026-12-22",
+      "source": "https://ai-gateway.vercel.sh/v1/models",
+      "usage_normalization": "Unverified for GLM-5.4: assumes the gateway folds reasoning into output. Check the first trial records for a separate reasoning count.",
+      "assumptions": "Gateway list price. Default effort is max; desvio routes it at high (modelVariants). Reported cost stays authoritative."
+    },
     "vercel/amazon/ergo-1.0": {
       "input": 1.0,
       "output": 3.0,

@@ -1,7 +1,7 @@
 ---
 description: Recommend the next Linear task and follow-up work using dependencies, ownership and code evidence; read-only, never implements
 agent: mechanic
-model: vercel/deepseek/deepseek-v4-flash
+model: vercel/deepseek/deepseek-v4.1-flash-1214
 ---
 
 Recommend the next actionable Linear task without implementing anything for: $ARGUMENTS

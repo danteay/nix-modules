@@ -3,10 +3,10 @@ export const models = {
   reasoning: "vercel/anthropic/claude-opus-5.5",
   /** Deep architecture comparison (`/arch-compare`): Fable 5.2 through the gateway, $8/$40 per MTok. */
   deep: "vercel/anthropic/claude-fable-5.2",
-  /** Ordinary execution and orchestration: DeepSeek V4 Pro through the gateway. */
-  execution: "vercel/deepseek/deepseek-v4-pro-0813",
-  /** Bounded execution and mechanics: DeepSeek V4 Flash (floating) through the gateway. */
-  light: "vercel/deepseek/deepseek-v4-flash",
+  /** Ordinary execution and orchestration: DeepSeek V4 Pro (undated ID, tracks the latest Pro weights) through the gateway. */
+  execution: "vercel/deepseek/deepseek-v4-pro",
+  /** Bounded execution and mechanics: DeepSeek V4.1 Flash, pinned to the December 14 checkpoint. */
+  light: "vercel/deepseek/deepseek-v4.1-flash-1214",
   bulk: "vercel/anthropic/claude-haiku-5.5",
 } as const
 
@@ -27,6 +27,7 @@ export const agentRoles: Record<string, ModelRole> = {
   architect: "reasoning",
   designer: "reasoning",
   "work-modeler": "reasoning",
+  "challenge-evaluator": "reasoning",
   "deep-architect": "deep",
   "linear-planner": "execution",
   bulk: "bulk",
@@ -49,7 +50,20 @@ export const isReasoningTier = (role: ModelRole | string | undefined): boolean =
  * default; it was dropped and `execution` is back on DeepSeek V4 Pro. `modelRole` still
  * classifies `/ergo-` and pricing.json keeps its price so historical usage reports stay correct.
  */
-export const modelTrials: Readonly<Record<string, string>> = {}
+export const modelTrials: Readonly<Record<string, string>> = {
+  // GLM-5.4 trial from 2026-12-22, see reports/glm-5.4-trial-2026-12-22.md. Delete both entries
+  // and set build / code-reviewer frontmatter and command models back to `models.execution` to end it.
+  build: "vercel/zai/glm-5.4",
+  "code-reviewer": "vercel/zai/glm-5.4",
+}
+
+/**
+ * Reasoning effort per routed model, applied to lifecycle routes so primaries do not fall back to
+ * the provider default. GLM-5.4 defaults to max effort, which roughly doubles output tokens.
+ */
+export const modelVariants: Readonly<Record<string, string>> = {
+  "vercel/zai/glm-5.4": "high",
+}
 
 export function modelForAgent(agent: string | null | undefined): string | undefined {
   if (agent && Object.hasOwn(modelTrials, agent)) return modelTrials[agent]
@@ -62,17 +76,17 @@ export function modelRole(model: string): ModelRole | "decision" | "other" {
   if (/\/typesafe-ai\/jev/.test(model)) return "decision"
   if (/\/claude-fable-|\/claude-mythos-/.test(model)) return "deep"
   if (/\/claude-opus-/.test(model)) return "reasoning"
-  if (/\/claude-sonnet-|\/deepseek-v4-pro|\/ergo-/.test(model)) return "execution"
+  if (/\/claude-sonnet-|\/deepseek-v4-pro|\/ergo-|\/glm-5\.4/.test(model)) return "execution"
   if (/\/deepseek-/.test(model)) return "light"
   if (/\/glm-|\/claude-haiku-/.test(model)) return "bulk"
   return "other"
 }
 
 export const routingInstructions =
-  "desvio model roles: V4 Pro build is the ordinary baseline and executes defined work. DeepSeek " +
-  "V4 Flash (light role) runs feature-builder, the routine reviewers tester, refactorer, devops " +
+  "desvio model roles: build is the ordinary baseline and executes defined work. DeepSeek " +
+  "V4.1 Flash (light role) runs feature-builder, the routine reviewers tester, refactorer, devops " +
   "and documentor, and the mechanic primary behind /fix-pr-comments, /rebase, /check, " +
-  "/investigate, /fix-gha and /next-linear-task; code-reviewer runs on DeepSeek V4 Pro at high " +
+  "/investigate, /fix-gha and /next-linear-task; code-reviewer runs on GLM-5.4 at high " +
   "effort. " +
   "All thinking work goes to Opus designer in one of three shapes: DESIGN REQUEST, DESIGN " +
   "DELTA, DECISION REQUEST (one bounded correctness, security, debugging, contract or tradeoff " +

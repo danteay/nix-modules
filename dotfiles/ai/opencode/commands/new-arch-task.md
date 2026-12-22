@@ -1,7 +1,7 @@
 ---
 description: Analyze diagrams and documentation, design architecture work, and prepare a reviewed Linear task
 agent: build
-model: vercel/deepseek/deepseek-v4-pro-0813
+model: vercel/zai/glm-5.4
 ---
 
 Plan an architecture or work-planning task for: $ARGUMENTS

@@ -119,12 +119,13 @@ Claude agents use Anthropic directly. The configured routes are:
 | Work | Agents | Model |
 |---|---|---|
 | Explicit bounded reasoning | `coordinator` | `vercel/anthropic/claude-opus-5.5` |
+| Hiring challenge evaluation (`/evaluate-challenge`) | `challenge-evaluator` | `vercel/anthropic/claude-opus-5.5` |
 | Design of a feature or architecture task (`/new-feat`, `/new-arch-task`) | `designer` | `vercel/anthropic/claude-opus-5.5` |
 | Grouping pending work into Linear projects, milestones and issues (`/plan-linear-work`) | `work-modeler` | `vercel/anthropic/claude-opus-5.5` |
-| Defined execution and integration | `build`, `edit`, `general` | `vercel/deepseek/deepseek-v4-pro-0813` |
-| Bug/race/security review (execution role) | `code-reviewer` | `vercel/deepseek/deepseek-v4-pro-0813` |
-| Bounded execution and mechanics: slice implementation, routine reviews, mechanics commands (`/fix-pr-comments`, `/rebase`, `/check`, `/investigate`, `/fix-gha`, `/next-linear-task`) | `mechanic`, `feature-builder`, `tester`, `refactorer`, `devops`, `documentor` | `vercel/deepseek/deepseek-v4-flash` |
-| Linear work planning: team resolution, context gathering, draft, publication (`/plan-linear-work`) | `linear-planner` | `vercel/deepseek/deepseek-v4-pro-0813` |
+| Defined execution and integration | `build`, `edit`, `general` | `vercel/deepseek/deepseek-v4-pro` (undated; `build` is on the GLM-5.4 trial, see below) |
+| Bug/race/security review (execution role) | `code-reviewer` | `vercel/zai/glm-5.4` at high effort (trial) |
+| Bounded execution and mechanics: slice implementation, routine reviews, mechanics commands (`/fix-pr-comments`, `/rebase`, `/check`, `/investigate`, `/fix-gha`, `/next-linear-task`) | `mechanic`, `feature-builder`, `tester`, `refactorer`, `devops`, `documentor` | `vercel/deepseek/deepseek-v4.1-flash-1214` |
+| Linear work planning: team resolution, context gathering, draft, publication (`/plan-linear-work`) | `linear-planner` | `vercel/deepseek/deepseek-v4-pro` |
 | Hard decisions (`DECISION REQUEST`) and diff review | `designer`, `plan`, `architect` | `vercel/anthropic/claude-opus-5.5` |
 | Deep architecture comparison: pros, cons, edge cases, code/team/maintenance/infrastructure implications (`/arch-compare`) | `deep-architect` | `vercel/anthropic/claude-fable-5.2` |
 | Context, reference-based boilerplate, prose, utility commands | `bulk`, `explorer`, `explore`, `bulk-reader`, `code-writer`, `doc-writer`, `inventory-reader` | `vercel/anthropic/claude-haiku-5.5` |
@@ -143,7 +144,19 @@ change `models.bulk` in `lib/routing.ts` plus the matching `model:` lines in `op
 long-context tier cannot be expressed by the fallback estimator, so reported cost stays
 authoritative.
 
-The default is DeepSeek V4 Pro `build` (`vercel/deepseek/deepseek-v4-pro-0813`); `small_model` is Haiku 5.5. Utility commands explicitly choose
+Model changes (December 22, 2026): the execution role uses the undated
+`deepseek/deepseek-v4-pro` ID, which follows the latest V4 Pro weights (0813 today, same
+price); the light role is pinned to `deepseek/deepseek-v4.1-flash-1214` at `high` (V4.1 Flash
+has no `medium` effort); `challenge-evaluator` has the `reasoning` role so it actually runs on
+Opus. `build` and `code-reviewer` are on a GLM-5.4 trial (`modelTrials` in `lib/routing.ts`),
+routed at `high` through `modelVariants` because GLM-5.4 defaults to `max`. `modelRole` reports
+`glm-5.4` as execution (other `glm-*` stay bulk). Trial plan, baseline and go/no-go checks:
+[reports/glm-5.4-trial-2026-12-22.md](reports/glm-5.4-trial-2026-12-22.md). To end the trial,
+delete both `modelTrials` entries and set `build` in `opencode.json`, `agents/code-reviewer.md`
+and the `/new-feat`, `/new-arch-task` and `/review-pr` command models back to
+`vercel/deepseek/deepseek-v4-pro`.
+
+The default model is DeepSeek V4 Pro (`vercel/deepseek/deepseek-v4-pro`) and the default agent is `build`; `small_model` is Haiku 5.5. Utility commands explicitly choose
 `bulk` (`/new-pr`, `/commit`, `/linear-task`, `/new-linear-task`, `/bulk-read`, `/scaffold`, `/outline`, `/usage`);
 feature, architecture-task and PR-review commands choose V4 Pro `build` (`/new-feat`,
 `/new-arch-task`, `/review-pr`); `/arch-compare` chooses the Fable 5.2 `deep-architect` primary (the

@@ -1,7 +1,7 @@
 ---
 description: "Plans an area's pending work into Linear on V4 Pro: resolves the team, gathers tracked and untracked work through compact digests and Haiku readers, labels it on Jev, groups it with the Opus work-modeler, validates with work_plan_check, and publishes only after explicit approval"
 mode: primary
-model: vercel/deepseek/deepseek-v4-pro-0813
+model: vercel/deepseek/deepseek-v4-pro
 permission:
   edit:
     "*": deny

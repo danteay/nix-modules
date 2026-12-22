@@ -152,7 +152,7 @@ test("all commands, including slash skills and custom agents, return to build", 
     f.complete("request")
     await f.idle()
     expect(f.selection.agent).toBe("build")
-    expect(f.selection.model.id).toBe("deepseek/deepseek-v4-pro-0813")
+    expect(f.selection.model.id).toBe(routeFor("build").modelID)
   }
 })
 
@@ -331,7 +331,7 @@ test("enforcement recovers stale bulk after an observed command, even without an
     )
     expect(await enforced.incoming("root", "design", routeFor("bulk"))).toEqual(routeFor("build"))
     expect(f.selection.agent).toBe("build")
-    expect(f.selection.model.id).toBe("deepseek/deepseek-v4-pro-0813")
+    expect(f.selection.model.id).toBe(routeFor("build").modelID)
   }
 })
 test("unmanaged routes are preserved; child input is not rerouted", async () => {
@@ -684,16 +684,16 @@ test("CLI pin scopes: reasoning pins default to once, --sticky keeps them, cheap
   expect(f.store.get("root")?.pinScope).toBeUndefined()
 })
 
-test("the light-role mechanic primary routes to DeepSeek V4 Flash and is honored as a cheaper selection", async () => {
+test("the light-role mechanic primary routes to DeepSeek V4.1 Flash and is honored as a cheaper selection", async () => {
   expect(modelRole(models.light)).toBe("light")
   expect(routeFor("mechanic")).toEqual({
     agent: "mechanic",
     providerID: "vercel",
-    modelID: "deepseek/deepseek-v4-flash",
+    modelID: "deepseek/deepseek-v4.1-flash-1214",
   })
   for (const agent of ["feature-builder", "tester", "refactorer", "devops", "documentor"])
-    expect(routeFor(agent).modelID).toBe("deepseek/deepseek-v4-flash")
-  expect(routeFor("code-reviewer").modelID).toBe("deepseek/deepseek-v4-pro-0813")
+    expect(routeFor(agent).modelID).toBe("deepseek/deepseek-v4.1-flash-1214")
+  expect(routeFor("code-reviewer").modelID).toBe("zai/glm-5.4")
   const f = fixture()
   // A deliberate switch from the V4 Pro baseline to mechanic is a downgrade: honored, sticky.
   expect(await f.manager.incoming("root", "a", routeFor("mechanic"))).toEqual(routeFor("mechanic"))

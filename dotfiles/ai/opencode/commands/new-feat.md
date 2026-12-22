@@ -1,7 +1,7 @@
 ---
 description: Compile sourced feature context, run specialist analysis, write a reviewable plan, then build after approval
 agent: build
-model: vercel/deepseek/deepseek-v4-pro-0813
+model: vercel/zai/glm-5.4
 ---
 
 Start a feature workflow for: $ARGUMENTS

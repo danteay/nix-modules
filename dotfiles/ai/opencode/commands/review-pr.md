@@ -1,7 +1,7 @@
 ---
 description: Multi-agent code review over a pull request — writes full findings to .review-<pr>.md, then posts one consolidated GitHub review
 agent: build
-model: vercel/deepseek/deepseek-v4-pro-0813
+model: vercel/zai/glm-5.4
 ---
 
 Conduct a multi-agent code review over a pull request, write the full findings to a local

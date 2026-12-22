@@ -151,12 +151,22 @@ test("process check parses macOS/Linux ps output and flags stale environments", 
   }
 })
 
-test("execution role is V4 Pro: code-reviewer, build and edit all route to it", () => {
-  expect(modelForAgent("code-reviewer")).toBe("vercel/deepseek/deepseek-v4-pro-0813")
+test("execution role is undated V4 Pro; build and code-reviewer run the GLM-5.4 trial at high effort", () => {
+  expect(models.execution).toBe("vercel/deepseek/deepseek-v4-pro")
+  expect(modelForAgent("edit")).toBe(models.execution)
+  expect(modelForAgent("linear-planner")).toBe(models.execution)
+  expect(modelForAgent("build")).toBe("vercel/zai/glm-5.4")
+  expect(modelForAgent("code-reviewer")).toBe("vercel/zai/glm-5.4")
   expect(agentRoles["code-reviewer"]).toBe("execution")
+  expect(modelRole("vercel/deepseek/deepseek-v4-pro")).toBe("execution")
   expect(modelRole("vercel/deepseek/deepseek-v4-pro-0813")).toBe("execution")
+  expect(modelRole("vercel/zai/glm-5.4")).toBe("execution")
+  expect(modelRole("opencode/glm-5.3")).toBe("bulk")
+  expect(modelRole("vercel/deepseek/deepseek-v4.1-flash-1214")).toBe("light")
   expect(roleCost("code-reviewer")).toBe(roleCost("build"))
-  expect(modelForAgent("build")).toBe(models.execution)
+  expect(routeFor("build").variant).toBe("high")
+  expect(routeFor("edit").variant).toBeUndefined()
+  expect(modelForAgent("challenge-evaluator")).toBe(models.reasoning)
   expect(modelForAgent("toString")).toBeUndefined()
 })
 

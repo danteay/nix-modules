@@ -1,8 +1,8 @@
 ---
 description: Reviews a supplied diff for documentation impact — docs to update, create, delete or cross-reference — plus doc-comment quality and clarity. Review-only; use doc-writer to actually write docs.
 mode: subagent
-model: vercel/deepseek/deepseek-v4-flash
-variant: medium
+model: vercel/deepseek/deepseek-v4.1-flash-1214
+variant: high
 temperature: 0.2
 tools:
   read: true

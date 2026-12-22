@@ -1,7 +1,7 @@
 ---
 description: Diagnose a failed GitHub Actions run from its link, verify the root cause in the code, propose a fix and implement it only after approval
 agent: mechanic
-model: vercel/deepseek/deepseek-v4-flash
+model: vercel/deepseek/deepseek-v4.1-flash-1214
 ---
 
 Diagnose a failed GitHub Actions run and fix it with evidence. This runs on DeepSeek V4 Flash

@@ -1,8 +1,8 @@
 ---
 description: Reviews a supplied diff of infrastructure, deployment and CI changes for correctness, safety, reversibility and least privilege. Review-only — never edits and never applies.
 mode: subagent
-model: vercel/deepseek/deepseek-v4-flash
-variant: medium
+model: vercel/deepseek/deepseek-v4.1-flash-1214
+variant: high
 temperature: 0.1
 tools:
   read: true

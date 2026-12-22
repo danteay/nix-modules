@@ -1,8 +1,8 @@
 ---
 description: Reviews a supplied diff for test coverage and test quality against the repo's documented test patterns. Review-only — never edits and never runs tests.
 mode: subagent
-model: vercel/deepseek/deepseek-v4-flash
-variant: medium
+model: vercel/deepseek/deepseek-v4.1-flash-1214
+variant: high
 temperature: 0.1
 tools:
   read: true

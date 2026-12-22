@@ -1,5 +1,5 @@
 import type { MessageInfoLike } from "./opencode-types"
-import { agentRoles, type ModelRole, modelForAgent } from "./routing"
+import { agentRoles, type ModelRole, modelForAgent, modelVariants } from "./routing"
 
 export const POLICY_VERSION = "desvio-lifecycle-6"
 export type Route = { agent: string; providerID: string; modelID: string; variant?: string }
@@ -47,7 +47,13 @@ export function routeFor(agent: string): Route {
   const model = modelForAgent(agent)
   if (!model) throw new Error(`Unknown managed agent: ${agent}`)
   const slash = model.indexOf("/")
-  return { agent, providerID: model.slice(0, slash), modelID: model.slice(slash + 1) }
+  const variant = modelVariants[model]
+  return {
+    agent,
+    providerID: model.slice(0, slash),
+    modelID: model.slice(slash + 1),
+    ...(variant ? { variant } : {}),
+  }
 }
 export const modelKey = (route: Route) => `${route.providerID}/${route.modelID}`
 export const sameRoute = (a: Route, b: Route) =>
