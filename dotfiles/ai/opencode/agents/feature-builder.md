@@ -13,6 +13,7 @@ permission:
   go_outline: allow
   repo_grep: allow
   edit: allow
+  morph_apply: allow
   task_status: allow
 ---
 
@@ -23,6 +24,11 @@ and write nothing.
 
 - Read the supplied paths and follow their actual conventions. Use `repo_grep` to locate nearby
   code. Use `go_outline` and targeted reads for large Go files; Desvio guards other large reads.
+- Change existing files with `morph_apply`: one call per file carrying all of that file's
+  changes as a lazy snippet (`// ... existing code ...` markers around the changed code), then
+  check the returned diff. Use `edit` only for a single-line exact replacement, a file
+  `morph_apply` rejects as too large, or after it fails twice on the same file; create a new
+  file only when the slice names it.
 - Edit only the allowed files. Make the smallest complete change that satisfies the slice. If a
   requirement cannot be implemented from the evidence, stop and report the missing fact instead
   of inventing an API, command, key, dependency, behavior or test result.

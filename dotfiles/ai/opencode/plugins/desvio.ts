@@ -144,6 +144,9 @@ function thresholdFor(path: string): number {
 
 /** How a completed tool call is logged: task delegations and reads get their own kind so
  * the report can tell them apart from ordinary tool calls. */
+/** Tools that change files; review agents may use none of them. */
+const EDIT_TOOLS = ["write", "edit", "apply_patch", "patch", "morph_apply"]
+
 function logKind(tool: string): "delegation" | "read" | "tool" {
   if (tool === "task") return "delegation"
   if (tool === "read") return "read"
@@ -505,9 +508,18 @@ export const Desvio: Plugin = async ({ project, directory, client }) => {
         pending.set(key(input), record)
         return
       }
-      if (["write", "edit", "apply_patch", "patch"].includes(input.tool) && who.reviewAgent)
+      if (EDIT_TOOLS.includes(input.tool) && who.reviewAgent)
         return deny("review agents are read-only")
-      if (who.agent === "code-writer" && ["write", "edit"].includes(input.tool)) {
+      // Morph is a third-party model: excluded files and paths never reach it, for any agent.
+      if (input.tool === "morph_apply") {
+        if (!path || (await protectedPath(rawPath, directory)))
+          return deny(
+            `morph_apply cannot send ${rawPath ?? "an unspecified path"} to Morph; use edit`,
+          )
+        if (protectedPrompt(`${args.update ?? ""} ${args.instruction ?? ""}`))
+          return deny("morph_apply update names an excluded path")
+      }
+      if (who.agent === "code-writer" && ["write", "edit", "morph_apply"].includes(input.tool)) {
         if (input.tool !== "write") return deny("code-writer may only create new files")
         if (!path) return deny("code-writer requires a target path")
         try {
@@ -528,11 +540,15 @@ export const Desvio: Plugin = async ({ project, directory, client }) => {
       if (who.worker) {
         // Content-producing tools must have a checked path or filter paths before reading.
         // Deny inherited tools (including bash/grep/go_doc/MCP) that could bypass this check.
-        if (!["read", "go_outline", "repo_grep", "decide", "write", "edit"].includes(input.tool))
+        if (
+          !["read", "go_outline", "repo_grep", "decide", "write", "edit", "morph_apply"].includes(
+            input.tool,
+          )
+        )
           return deny(
             `worker tool ${input.tool} is not permitted; use read, go_outline, repo_grep or decide`,
           )
-        if (who.reviewChild && ["write", "edit"].includes(input.tool))
+        if (who.reviewChild && ["write", "edit", "morph_apply"].includes(input.tool))
           return deny(
             `nested review worker cannot ${input.tool}; return a draft to the review agent`,
           )
@@ -604,6 +620,36 @@ export const Desvio: Plugin = async ({ project, directory, client }) => {
           Number(record.started ?? Date.now()),
         )
       }
+      if (
+        output.metadata?.model_call === true &&
+        typeof output.metadata?.modelID === "string" &&
+        typeof output.metadata?.cost === "number"
+      ) {
+        // A tool that calls a model itself (morph_apply): bill it like a message.
+        const who = await identity(input.sessionID)
+        const model = `${output.metadata.providerID ?? "vercel"}/${output.metadata.modelID}`
+        await write(USAGE_LOG, {
+          ...base(),
+          ...who,
+          kind: "message",
+          tool_model: input.tool,
+          messageID: `${input.tool}_${input.callID}`,
+          parentMessageID: null,
+          providerID: output.metadata.providerID ?? "vercel",
+          modelID: output.metadata.modelID,
+          cost: Number(output.metadata.cost),
+          input: Number(output.metadata.input_tokens ?? 0),
+          output: Number(output.metadata.output_tokens ?? 0),
+          reasoning: 0,
+          cache_read: 0,
+          cache_write: 0,
+          started: Number(record.started ?? Date.now()),
+          completed: Date.now(),
+          finished: true,
+          model_role: modelRole(model),
+          expected_model: null,
+        })
+      }
       if (input.tool === "validate_command") {
         await write(USAGE_LOG, {
           ...record,
@@ -618,7 +664,7 @@ export const Desvio: Plugin = async ({ project, directory, client }) => {
       const marker =
         input.tool === "task" && typeof output.output === "string"
           ? output.output.match(
-              /(?:^|\n)\s*(?:#{1,6}\s*)?(?:\*\*)?(CAPABILITY_GAP|MISSING_PLAN_SLICE|MISSING_REFERENCE)\b/,
+              /(?:^|\n)\s*(?:#{1,6}\s*)?(?:\*\*)?(CAPABILITY_GAP|MISSING_PLAN_SLICE|MISSING_REFERENCE|MISSING_EDIT_SPEC)\b/,
             )?.[1]
           : undefined
       const delegationOutcome =

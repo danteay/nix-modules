@@ -78,4 +78,6 @@ export type LogRecord = {
   prompt_class_source?: string
   decision?: boolean
   needs_design?: number | null
+  // Model calls made inside a tool (morph_apply), billed as messages
+  tool_model?: string
 }

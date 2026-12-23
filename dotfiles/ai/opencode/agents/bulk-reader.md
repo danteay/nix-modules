@@ -12,6 +12,7 @@ tools:
   list: false
   write: false
   edit: false
+  morph_apply: false
   patch: false
   bash: false
   task: false

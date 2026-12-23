@@ -100,9 +100,10 @@ Respect the answer literally. Without approval, stop after the proposal.
 
 ## Step 7: Implement (only after approval)
 
-- Apply small fixes directly; dispatch a substantial slice to `feature-builder` with the exact
-  files, the root cause, the excerpt and acceptance criteria. Keep Desvio-excluded paths with
-  this agent.
+- Apply small fixes directly (`morph_apply`, one call per file); send fixes already decided
+  across three or more files to `edit-applier` as one `EDIT BATCH`; dispatch a substantial slice
+  to `feature-builder` with the exact files, the root cause, the excerpt and acceptance
+  criteria. Keep Desvio-excluded paths with this agent and edit them with `edit`.
 - Run the verification with `validate_command`, plus the project's sourced checks for the
   touched package. Fix failures caused by the change; never mark a check passed without its
   real exit status, and never weaken or skip a test to make it pass.

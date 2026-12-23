@@ -32,7 +32,7 @@ export const JEV_PROVIDER = "vercel"
 export const JEV_MODEL_KEY = `${JEV_PROVIDER}/${JEV_MODEL}`
 /** USD per million input tokens; output tokens are not billed. */
 export const JEV_INPUT_USD_PER_MTOK = 0.042
-const GATEWAY = "https://ai-gateway.vercel.sh/v1"
+export const GATEWAY = "https://ai-gateway.vercel.sh/v1"
 export const MAX_QUESTIONS = 32
 
 export type Question =

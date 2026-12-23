@@ -12,6 +12,7 @@ tools:
   read: false
   write: false
   edit: false
+  morph_apply: false
   bash: false
   task: false
   webfetch: false

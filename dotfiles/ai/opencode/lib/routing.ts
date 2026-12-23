@@ -37,6 +37,7 @@ export const agentRoles: Record<string, ModelRole> = {
   "code-writer": "bulk",
   "doc-writer": "bulk",
   "inventory-reader": "bulk",
+  "edit-applier": "light",
 }
 
 /** Roles billed at reasoning-tier prices or above: rejected as baseline, pinned for one run. */
@@ -71,9 +72,10 @@ export function modelForAgent(agent: string | null | undefined): string | undefi
   return role ? models[role] : undefined
 }
 
-export function modelRole(model: string): ModelRole | "decision" | "other" {
+export function modelRole(model: string): ModelRole | "decision" | "apply" | "other" {
   // Include historical versions in descriptive reports, without inventing prices.
   if (/\/typesafe-ai\/jev/.test(model)) return "decision"
+  if (/\/morph\/morph-/.test(model)) return "apply"
   if (/\/claude-fable-|\/claude-mythos-/.test(model)) return "deep"
   if (/\/claude-opus-/.test(model)) return "reasoning"
   if (/\/claude-sonnet-|\/deepseek-v4-pro|\/ergo-|\/glm-5\.4/.test(model)) return "execution"
@@ -112,6 +114,14 @@ export const routingInstructions =
   "feedback, pr_reply_comment for thread replies, gha_failure for a failed GitHub Actions " +
   "run (failed steps, annotations, log excerpt) instead of gh run view --log, go_outline/go_doc for Go structure and APIs. " +
   "code-writer copies explicit reference patterns; doc-writer drafts prose. " +
+  "Code edits to existing files go through morph_apply (Morph V3 Fast, about $0.001 per " +
+  "edit): write only the changed code with `... existing code ...` markers, one call per " +
+  "file with all of that file's changes, and check the returned diff. Use the built-in edit " +
+  "only for a single-line exact replacement, excluded paths, files morph_apply rejects as too " +
+  "large or after morph_apply fails twice on the same file; new files use write. For edits " +
+  "across three or more files, send one edit-applier task with every file's instruction and " +
+  "snippet instead of applying them one by one here; it returns diffs and failures, then you " +
+  "run the checks. " +
   "designer (Opus) owns the design step of /new-feat and /new-arch-task: always dispatch it " +
   "once with the ledger, Haiku evidence packs and constraints before writing a plan, and again " +
   "with a DESIGN DELTA when feedback changes the design; wording-only feedback stays on V4 Pro. " +
@@ -164,6 +174,8 @@ export const workerInstructions =
   "declared tools and eligible paths. If required evidence is unavailable, return CAPABILITY_GAP " +
   "with the missing evidence/tool and let the primary fetch it; do not retry a forbidden tool. " +
   "Use task_status to record capability_gap or awaiting_input before stopping for a blocker. " +
+  "When you are allowed to change an existing file, use morph_apply with a lazy snippet; use " +
+  "edit only for a single-line exact replacement or after morph_apply fails twice. " +
   "Return concise findings, source references, decisions, changed files and verification gaps. " +
   "Aim for 1500 tokens for routine handoffs; preserve required review fields and correctness " +
   "evidence. Cite the source revision when provided; invalidate reused evidence after edits."

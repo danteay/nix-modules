@@ -129,7 +129,9 @@ Claude agents use Anthropic directly. The configured routes are:
 | Hard decisions (`DECISION REQUEST`) and diff review | `designer`, `plan`, `architect` | `vercel/anthropic/claude-opus-5.5` |
 | Deep architecture comparison: pros, cons, edge cases, code/team/maintenance/infrastructure implications (`/arch-compare`) | `deep-architect` | `vercel/anthropic/claude-fable-5.2` |
 | Context, reference-based boilerplate, prose, utility commands | `bulk`, `explorer`, `explore`, `bulk-reader`, `code-writer`, `doc-writer`, `inventory-reader` | `vercel/anthropic/claude-haiku-5.5` |
+| Applying a batch of already-decided edits across files (`EDIT BATCH`) | `edit-applier` | `vercel/deepseek/deepseek-v4.1-flash-1214` |
 | Typed decisions: classification, triage, gating, scoring (`decide` tool, turn labels) | Jev (not an agent) | `vercel/typesafe-ai/jev-1.14.0` |
+| Merging lazy edit snippets into existing files (`morph_apply` tool) | Morph (not an agent) | `vercel/morph/morph-v3-fast` |
 
 Model versions (October 12, 2026): Opus 5.5 replaced Opus 5 for the reasoning role (same tier,
 $4/$20 per MTok, cache reads $0.20 instead of $0.50) and Sonnet 5.5 replaced Sonnet 5 for
@@ -243,6 +245,39 @@ flow makes (`gh pr view|diff|list`); submitting the review with `gh api -X POST`
 prompts, which is intended. Prior feedback comes from `pr_review_history` (every review thread,
 resolved or not, plus review summaries and general comments in one call), Linear context from
 the `linear` MCP, and replies to existing threads go through `pr_reply_comment`.
+
+## Code edits (`morph_apply`, `edit-applier`)
+
+Morph V3 Fast (`morph/morph-v3-fast`) is a fast-apply model on
+the Vercel AI Gateway ($0.80/$1.20 per MTok, about 10,500 tokens/s, 81,920-token context,
+16,384 output tokens). The editing agent writes only the changed code with
+`// ... existing code ...` markers; Morph returns the merged file. The expensive model never
+re-emits unchanged code and never loops on failed exact-match replacements.
+
+- `morph_apply` (`tools/morph_apply.ts`, `lib/morph.ts`) takes `filePath`, a first-person
+  `instruction` and the lazy `update`, one call per file with all of that file's changes. It
+  refuses excluded paths before any network call, missing files (use `write`), binary files and
+  files above about 13K tokens. A merge that comes back empty, unchanged, truncated, with a lazy
+  marker left in or more than 40% shorter (unless `allow_large_deletion`) is not written. The
+  write goes through the normal `edit` permission with the diff, is refused if the file changed
+  while the merge ran, keeps CRLF and the final newline, and returns a compact diff for the agent
+  to check.
+- Rule for every editing agent (`routingInstructions`, `workerInstructions`, `feature-builder`,
+  `/fix-pr-comments`, `/fix-gha`): edit existing files with `morph_apply`; use the built-in
+  `edit` only for a single-line exact replacement, excluded paths, files Morph rejects as too
+  large, or after two failed `morph_apply` calls on a file. New files use `write`.
+- `edit-applier` (V4.1 Flash) takes an `EDIT BATCH` of already-decided `file` / `instruction` /
+  `update` entries from a primary when an edit spans three or more files, applies them with
+  `morph_apply`, retries once with more context, falls back to `edit`, and returns one status
+  line per file (`MISSING_EDIT_SPEC` for an incomplete batch). It never decides what to change.
+- Desvio: review agents, `code-writer` (create-only) and nested review workers cannot use
+  `morph_apply`; a path or update naming an excluded path is denied for every agent; workers may
+  use it within their usual path checks. Plan, coordinator, linear-planner, deep-architect and
+  the read-only agents do not get the tool. Each call is logged as a `message` on
+  `vercel/morph/morph-v3-fast` with role `apply` (`tool_model: morph_apply`), using the
+  gateway-reported cost when present.
+- Credential: the same gateway key as Jev. Morph is a third-party provider; excluded paths never
+  reach it.
 
 ## Jev decisions (`decide`)
 

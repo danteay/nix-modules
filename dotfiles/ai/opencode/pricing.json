@@ -227,6 +227,16 @@
       "usage_normalization": "Assumes the gateway folds reasoning into output like the other DeepSeek models; no separate cache-write charge (implicit prefix caching).",
       "assumptions": "Gateway list price for the December 14 checkpoint. Effort names are none/low/high/max. Reported cost stays authoritative."
     },
+    "vercel/morph/morph-v3-fast": {
+      "input": 0.8,
+      "output": 1.2,
+      "cache_read": 0,
+      "cache_write": 0,
+      "reasoning_billing": "included",
+      "verified": "2026-12-23",
+      "source": "https://ai-gateway.vercel.sh/v1/models",
+      "assumptions": "Gateway list price. Called by the morph_apply tool, not as an agent model; the tool logs the gateway-reported cost when present."
+    },
     "vercel/zai/glm-5.4": {
       "input": 1.4,
       "output": 4.4,

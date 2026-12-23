@@ -15,6 +15,7 @@ export const workerAgents = new Set([
   "doc-writer",
   "feature-builder",
   "inventory-reader",
+  "edit-applier",
 ])
 export const reviewAgents = new Set([
   "architect",

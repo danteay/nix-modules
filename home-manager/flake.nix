@@ -14,6 +14,10 @@
     draftea-nixpkgs.url = "github:Drafteame/nixpkgs";
     draftea-nixpkgs.inputs.nixpkgs.follows = "nixpkgs";
 
+    # Deployment CLI for Lambda services (prebuilt release binary).
+    draft-deploy.url = "github:Drafteame/draft-deploy";
+    draft-deploy.inputs.nixpkgs.follows = "nixpkgs";
+
     # # extra flakes
     # draft.url = "github:Drafteame/draft";
     # draft.inputs.nixpkgs.follows = "nixpkgs";
@@ -30,6 +34,7 @@
     , unstable-pkgs
     , home-manager
     , draftea-nixpkgs
+    , draft-deploy
 
     # extra flakes
     # , draft
@@ -80,7 +85,7 @@
 
         # Flake inputs made available to every module via extraSpecialArgs.
         extraSpecialArgs = {
-          inherit draftea-nixpkgs;
+          inherit draftea-nixpkgs draft-deploy;
         };
       };
     };

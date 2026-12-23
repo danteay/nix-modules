@@ -4,7 +4,7 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { terminalOutcome } from "../lib/lifecycle"
 import type { LogRecord } from "../lib/log-types"
-import { models } from "../lib/routing"
+import { modelForAgent, models } from "../lib/routing"
 import {
   History,
   translate,
@@ -400,7 +400,8 @@ test("enforced lifecycle selects the baseline and settles from bridged events", 
     messageID: "msg_lc",
     prompt: { text: "hi" },
   })
-  expect(sessions.lc.model?.id).toBe(execution.id)
+  // build's route, which may be a model trial rather than the execution default.
+  expect(`${sessions.lc.model?.providerID}/${sessions.lc.model?.id}`).toBe(modelForAgent("build"))
   await fake.emit(
     event("session.inbox.delivered", { sessionID: "lc", inboxID: "msg_lc" }),
     event("session.execution.started", { sessionID: "lc" }),
@@ -503,7 +504,7 @@ test("a session started on the default model is routed from that default", async
   const r = await logs()
   expect(r.find((l) => l.kind === "model_route" && l.messageID === "msg_f")).toMatchObject({
     requested_model: models.execution,
-    selected_model: models.execution,
+    selected_model: modelForAgent("build"),
   })
   expect(r.find((l) => l.kind === "lifecycle" && l.messageID === "msg_f")).toBeDefined()
 })

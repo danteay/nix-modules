@@ -61,9 +61,10 @@ yourself. `claim_valid` ≥ 0.85 or ≤ 0.15 settles an `error`; anything betwee
 
 ## Step 5: Fix
 
-- Apply each approved fix directly when it is small; dispatch a substantial slice to
-  `feature-builder` with the exact files, the thread text and acceptance criteria. Keep
-  Desvio-excluded paths with this agent.
+- Apply each approved fix directly when it is small (`morph_apply`, one call per file); send
+  fixes already decided across three or more files to `edit-applier` as one `EDIT BATCH`;
+  dispatch a substantial slice to `feature-builder` with the exact files, the thread text and
+  acceptance criteria. Keep Desvio-excluded paths with this agent and edit them with `edit`.
 - Run the project's sourced checks with `validate_command` (`go build ./...`, `go test ./...`,
   or the package/devenv scripts actually present). Fix failures caused by the change; never
   mark a check as passed without its real exit status.

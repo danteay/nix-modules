@@ -1,5 +1,27 @@
 {
   "nodes": {
+    "draft-deploy": {
+      "inputs": {
+        "flake-utils": "flake-utils",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "nixpkgs-darwin": "nixpkgs-darwin"
+      },
+      "locked": {
+        "lastModified": 1797959099,
+        "narHash": "sha256-yPfBSNPzO+dvf5VKRh8puxd8MZ7HqdfFeIlvEDSVMbg=",
+        "owner": "Drafteame",
+        "repo": "draft-deploy",
+        "rev": "8b70c95320039f13c327cc62e63e2a2f83878b1c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Drafteame",
+        "repo": "draft-deploy",
+        "type": "github"
+      }
+    },
     "draftea-nixpkgs": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -39,6 +61,24 @@
         "type": "github"
       }
     },
+    "flake-utils": {
+      "inputs": {
+        "systems": "systems"
+      },
+      "locked": {
+        "lastModified": 1794427683,
+        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "cd489559845d81f673a12885576016c65cbe9363",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -74,6 +114,22 @@
         "url": "https://flakehub.com/f/NixOS/nixpkgs/0.2605"
       }
     },
+    "nixpkgs-darwin": {
+      "locked": {
+        "lastModified": 1796950630,
+        "narHash": "sha256-j1iFJvKC281Gaa86UG7NnqKth6Lgh8860ihKcBnQrGA=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "4f20addfa414fa0a4a02818ed93f9f0c755d257b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixpkgs-26.05-darwin",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs-lib": {
       "locked": {
         "lastModified": 1785031560,
@@ -91,10 +147,26 @@
     },
     "root": {
       "inputs": {
+        "draft-deploy": "draft-deploy",
         "draftea-nixpkgs": "draftea-nixpkgs",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "unstable-pkgs": "unstable-pkgs"
+      }
+    },
+    "systems": {
+      "locked": {
+        "lastModified": 1791244623,
+        "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
       }
     },
     "unstable-pkgs": {

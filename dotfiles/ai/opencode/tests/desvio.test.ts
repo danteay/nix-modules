@@ -293,6 +293,64 @@ test("feature builder can edit allowed files but cannot receive excluded paths o
     }),
   ).rejects.toThrow("excluded path")
 })
+test("morph_apply keeps excluded paths away from Morph and follows the edit rules", async () => {
+  const h = await plugin()
+  const update = "// ... existing code ...\nfunc Visible() {}\n"
+  await run(h, "primary", "morph_apply", { filePath: "visible.go", instruction: "add", update })
+  await run(h, "featureBuilder", "morph_apply", { filePath: "visible.go", instruction: "add", update })
+  for (const who of ["primary", "featureBuilder"])
+    for (const filePath of ["wallet/private.go", "innocent.go"])
+      await expect(
+        run(h, who, "morph_apply", { filePath, instruction: "add", update }),
+      ).rejects.toThrow("excluded")
+  await expect(
+    run(h, "primary", "morph_apply", {
+      filePath: "visible.go",
+      instruction: "copy from wallet/private.go",
+      update,
+    }),
+  ).rejects.toThrow("excluded path")
+  await expect(
+    run(h, "reviewer", "morph_apply", { filePath: "visible.go", instruction: "add", update }),
+  ).rejects.toThrow("read-only")
+  await expect(
+    run(h, "writer", "morph_apply", { filePath: "visible.go", instruction: "add", update }),
+  ).rejects.toThrow("only create new files")
+  await expect(
+    run(h, "reviewWriter", "morph_apply", { filePath: "visible.go", instruction: "add", update }),
+  ).rejects.toThrow()
+})
+test("morph_apply model calls are billed as messages in the apply role", async () => {
+  const h = await plugin()
+  await run(
+    h,
+    "featureBuilder",
+    "morph_apply",
+    { filePath: "visible.go", instruction: "add", update: "x" },
+    {
+      model_call: true,
+      providerID: "vercel",
+      modelID: "morph/morph-v3-fast",
+      input_tokens: 1200,
+      output_tokens: 600,
+      cost: 0.00168,
+    },
+  )
+  const r = (await logs()).filter((x) => x.kind === "message" && x.tool_model === "morph_apply")
+  expect(r.at(-1)).toMatchObject({
+    providerID: "vercel",
+    modelID: "morph/morph-v3-fast",
+    model_role: "apply",
+    input: 1200,
+    output: 600,
+    cost: 0.00168,
+    agent: "feature-builder",
+    worker: true,
+  })
+  const s = summarize(await logs())
+  expect(s.models["vercel/morph/morph-v3-fast"]?.cost).toBeGreaterThan(0)
+  expect(s.roles.apply?.calls).toBeGreaterThan(0)
+})
 test("review agents delegate only to cheap internal workers and nested writers cannot edit", async () => {
   const h = await plugin()
   await run(h, "reviewer", "task", {
